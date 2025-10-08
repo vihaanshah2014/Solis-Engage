@@ -1,0 +1,23 @@
+// prisma/schema.prisma
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+generator client { provider = "prisma-client-js" }
+
+model EngageEvent {
+  id        String   @id @default(cuid())
+  userId    String
+  sessionId String
+  type      String
+  ts        BigInt
+  payload   Json
+  @@index([userId, ts])
+}
+
+model BanditReward {
+  id      String @id @default(cuid())
+  userId  String
+  arm     String
+  reward  Float
+  ts      BigInt
+  ctx     Json
+  @@index([userId, ts])
+}

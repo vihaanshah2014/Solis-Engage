@@ -1,0 +1,46 @@
+{
+  "name": "@solis-ai/next-engage",
+  "version": "0.1.0",
+  "description": "Passive interaction analytics + adaptive recommendations for Next.js (page/typing/mouse/tab) with LLM context.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "bin",
+    "templates"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --dts --format esm,cjs --out-dir dist",
+    "dev": "tsup src/index.ts --watch --dts --format esm,cjs --out-dir dist",
+    "prepare": "npm run build",
+    "init": "node ./bin/engage-init.js"
+  },
+  "bin": {
+    "engage-init": "./bin/engage-init.js"
+  },
+  "keywords": [
+    "nextjs",
+    "education",
+    "analytics",
+    "recommendation",
+    "bandit",
+    "LLM",
+    "OpenAI",
+    "OpenRouter",
+    "LoRA",
+    "PEFT"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "tsup": "^8.0.1",
+    "typescript": "^5.6.3"
+  }
+}
